@@ -28,6 +28,11 @@ built with PySide6 and SQLite.
 - Collapsible, reorderable icon navigation, eleven curated color palettes,
   shareable Community themes, and a configurable startup page. Theme changes
   apply immediately; page changes and sidebar collapse use brief animations.
+- A first-run setup page for a display name, hourly wage, weather location, and
+  theme. Optional fields can be skipped, and existing profiles are not prompted
+  again when upgrading.
+- A Contact & ideas form in Settings that opens a reviewable email draft. The
+  app does not send or store feedback automatically.
 - Task and note searches filter cached records after typing pauses, avoiding
   database reads and full list rebuilds for every keystroke.
 - SQLite backups and restores for your local app data.
@@ -38,12 +43,63 @@ built with PySide6 and SQLite.
 The old keyword-based Assistant page is no longer shown. It was not an AI
 assistant and could not safely take actions in connected services.
 
-## Install and run
+## Contact, privacy, and updates
+
+The Contact & ideas form opens the user's default email app with a draft and no
+preset recipient. Add an address before sending. SecondBrain does not silently
+send or store feedback.
+
+Settings includes a **Check for updates** action that checks the latest
+published release in `v-irels/SecondBrain` and opens the Releases page on request.
+The source build has no installed-version marker, so the check reports the
+latest release rather than comparing versions. It does not download or install
+anything. Automatic installation is disabled until release installers can be
+authenticated; an unsigned installer must not be silently executed. User data
+is stored separately under `%LOCALAPPDATA%\SecondBrain\data`.
+
+## Requirements, install, and run
+
+SecondBrain is currently a Windows desktop app (Windows 10 or 11) and requires
+Python 3.10 or newer. Install Python from the
+[official Windows downloads page](https://www.python.org/downloads/windows/).
+During setup, enable **Add python.exe to PATH**. No separate Qt, SQLite, or
+Microsoft C++ runtime download is required; the Python packages below include
+the app's Qt interface and use Python's built-in SQLite support.
+
+1. Download and extract the project ZIP.
+2. Open PowerShell in the extracted project folder.
+3. Create and activate a virtual environment, then install the dependencies:
 
 ```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+If PowerShell blocks activation, use the environment's Python directly:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+Launch the app (with the environment activated) using:
+
+```powershell
 python main.py
 ```
+
+To launch it by double-click without keeping a terminal open, run
+`launch_secondbrain.bat`. It uses `.venv` when available, otherwise `pythonw`
+from PATH.
+
+The app creates a clean local profile on first launch. Gmail, Spotify, and
+schedule-image OCR are optional; the core notes, tasks, calendar, focus, and
+manual shift features do not require API credentials or Tesseract. Each optional
+integration has setup instructions below. To make a clean source ZIP, do not
+include local `data/`, `.venv/`, `__pycache__/`, `.env` files, OAuth credential
+JSON files, or generated database/backup files.
 
 ## Gmail setup
 
@@ -52,6 +108,16 @@ system browser, uses authorization code + PKCE, and receives the redirect on a
 temporary loopback listener bound to `127.0.0.1`. The operating system chooses
 the port at runtime, so no fixed redirect URI needs to be registered for the
 Desktop OAuth client.
+
+Gmail is optional and requires your own Google Cloud project with an OAuth
+Desktop client. Create one at the
+[Google Cloud Console](https://console.cloud.google.com/). Set its client ID
+in the PowerShell session before launching:
+
+```powershell
+$env:GOOGLE_CLIENT_ID = "<your Desktop OAuth client ID>"
+python main.py
+```
 
 In Google Cloud:
 
@@ -63,19 +129,19 @@ In Google Cloud:
    Workspace app.
 4. Under **Data Access**, request only
    `https://www.googleapis.com/auth/gmail.readonly`.
-5. Confirm the supplied client ID is a **Desktop app** client. Do not create a
+5. Confirm the configured client ID is a **Desktop app** client. Do not create a
    Web application client or add a static redirect URI.
 
 SecondBrain uses the Desktop client's authorization-code flow with PKCE. The
-Google token endpoint for this client is rejecting token exchanges without its
-client secret. In Google Cloud, open **APIs & Services → Credentials**, select
+Google token endpoint requires the client secret for token exchanges. In Google
+Cloud, open **APIs & Services → Credentials**, select
 your Desktop OAuth client, and download its JSON credentials. Keep that file
 private and out of the project. On the first Gmail connection, enter the
 `client_secret` from that file in the app's password prompt. SecondBrain saves
 it in Windows Credential Manager for your Windows user, so you do not need to
 enter it each time you launch the app.
 
-Alternatively, you can set it in the PowerShell session before running:
+Set it in the same PowerShell session before running the app:
 
 ```powershell
 $env:GOOGLE_CLIENT_SECRET = "<client_secret from the downloaded JSON>"
@@ -103,13 +169,15 @@ email.
 
 ## Spotify Music setup
 
-The Music page connects to Spotify through the Web API. The Spotify Client ID is
-a public application identifier and is configured in SecondBrain; never send or
-add a Spotify Client Secret. This native desktop app uses Authorization Code
-with PKCE, which does not require a client secret or Spotify SDK. Spotify access
-tokens are saved per Windows user in Windows Credential Manager.
+The Music page connects to Spotify through the Web API. Spotify is optional and
+requires your own app in the
+[Spotify Developer Dashboard](https://developer.spotify.com/dashboard). Its
+Client ID is a public application identifier; never use or add a Spotify Client
+Secret. This native desktop app uses Authorization Code with PKCE, which does
+not require a client secret or Spotify SDK. Spotify access tokens are saved per
+Windows user in Windows Credential Manager.
 
-In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard):
+In the Spotify Developer Dashboard:
 
 1. Create an app and open **Edit Settings**.
 2. Add this exact Redirect URI:
@@ -117,6 +185,17 @@ In the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard):
 3. Select **Web API**. The app does not use the Web Playback SDK, Ads API, iOS,
    or Android SDKs.
 4. Agree to Spotify's terms and save the app settings.
+
+Set the Client ID shown in your Spotify app in the same PowerShell session you
+use to launch SecondBrain:
+
+```powershell
+$env:SPOTIFY_CLIENT_ID = "<your Spotify Client ID>"
+python main.py
+```
+
+The Client ID is intentionally not bundled with the source. Never commit your
+own service credentials or `.env` files.
 
 The Web API scopes are limited to reading current playback, controlling an
 active Spotify device, reading private playlists, and adding tracks to private
@@ -167,7 +246,7 @@ free-trial entries. The app's CSV amount values are in dollars and dates use
 
 ## Weather
 
-Enter a city, state (for example, `Denison, TX`), or postal code and choose
+Enter a city, state (for example, `Austin, TX`), or postal code and choose
 Fahrenheit or Celsius under **Settings → Weather**. The dashboard fetches
 current conditions and the next
 six hourly forecasts from [Open-Meteo](https://open-meteo.com/) after geocoding
@@ -215,12 +294,13 @@ and uses the printed week range when available. Cells without two recognizable
 times are skipped rather than guessed. Schedules with other layouts can still
 be entered manually.
 
-Image recognition uses the local Tesseract OCR application. Install the Windows
-build from the [UB Mannheim Tesseract page](https://github.com/UB-Mannheim/tesseract/wiki),
+Image recognition uses the local Tesseract OCR application. To enable it,
+download and install the Windows build from the
+[UB Mannheim Tesseract page](https://github.com/UB-Mannheim/tesseract/wiki),
 ensure `tesseract.exe` is on PATH (or installed in its default Program Files
 folder), then restart SecondBrain. The Python wrapper and Pillow are installed
 with `requirements.txt`; without the Tesseract application, manual shift entry
 continues to work and image OCR reports a setup message. No schedule images are
 sent to a cloud service. The estimate uses the current saved hourly wage,
-deducts no breaks, and treats the week as Monday through Sunday. GroupMe is not
-connected; the current workflow is local/manual as requested.
+deducts no breaks, and treats the week as Monday through Sunday. GroupMe
+integration is not currently available.

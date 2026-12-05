@@ -1,0 +1,713 @@
+* {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    color: @TEXT@;
+    outline: none;
+}
+
+QMainWindow, QWidget#root, QWidget#content, QWidget#page, QStackedWidget {
+    background-color: @WINDOW@;
+}
+
+QLabel {
+    background: transparent;
+    color: @TEXT@;
+}
+
+QLabel#kicker {
+    color: @MUTED@;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+QLabel#pageTitle {
+    font-size: 30px;
+    font-weight: 700;
+    color: @HEADING@;
+}
+
+QLabel#section {
+    font-size: 17px;
+    font-weight: 650;
+    color: @HEADING@;
+}
+
+QLabel#muted {
+    color: @MUTED@;
+    font-size: 13px;
+}
+
+QLabel#metricValue {
+    font-size: 28px;
+    font-weight: 700;
+    color: @HEADING@;
+}
+
+QLabel#brand {
+    font-size: 17px;
+    font-weight: 700;
+    color: @HEADING@;
+}
+
+QLabel#pathLabel {
+    color: @TEXT@;
+    font-size: 12px;
+}
+
+QFrame#sidebar {
+    background-color: @SIDEBAR@;
+    border-right: 1px solid @SIDEBAR_BORDER@;
+}
+
+QLabel#appLogo {
+    background-color: @ACCENT_SOFT@;
+    border: 1px solid @BORDER@;
+    border-radius: 11px;
+}
+
+QLabel#pageIcon {
+    background-color: @ACCENT_SOFT@;
+    border: 1px solid @ACCENT_BORDER@;
+    border-radius: 12px;
+}
+
+QFrame#albumArt {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 @ACCENT_SOFT@, stop: 1 @CARD_HOVER@
+    );
+    border: 1px solid @ACCENT_BORDER@;
+    border-radius: 16px;
+}
+
+QFrame#weatherHour {
+    background-color: @SURFACE@;
+    border: 1px solid @BORDER@;
+    border-radius: 9px;
+    min-height: 88px;
+}
+
+QLabel#albumArtIcon {
+    background: transparent;
+    border: none;
+}
+
+QFrame#pageHeader, QFrame#dashboardHeader {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-left: 4px solid @ACCENT@;
+    border-radius: 16px;
+}
+
+QFrame#dashboardHeader {
+    background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 1,
+        stop: 0 @CARD@, stop: 1 @ACCENT_SOFT@
+    );
+    border-radius: 19px;
+}
+
+QFrame#card, QFrame#metric {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 16px;
+}
+
+QFrame#dashboardEditBar {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 12px;
+}
+
+QFrame#card:hover {
+    border-color: @CONTROL_BORDER@;
+}
+
+QPushButton {
+    background-color: @ACCENT@;
+    color: @ACCENT_TEXT@;
+    border: 1px solid @ACCENT@;
+    border-radius: 11px;
+    padding: 10px 17px;
+    min-height: 23px;
+    font-weight: 650;
+}
+
+QPushButton:hover {
+    background-color: @ACCENT_HOVER@;
+    border-color: @ACCENT_HOVER@;
+}
+
+QPushButton:pressed {
+    background-color: @ACCENT_PRESSED@;
+}
+
+QPushButton:focus {
+    border: 2px solid @ACCENT_BORDER@;
+}
+
+QPushButton:disabled {
+    background-color: @DISABLED@;
+    border-color: @DISABLED@;
+    color: @DISABLED_TEXT@;
+}
+
+QPushButton#ghost {
+    background-color: transparent;
+    color: @TEXT@;
+    border: 1px solid @CONTROL_BORDER@;
+}
+
+QPushButton#ghost:hover {
+    background-color: @ACCENT_HOVER@;
+    color: @ACCENT_HOVER_TEXT@;
+    border-color: @ACCENT_HOVER@;
+}
+
+QPushButton#linkButton {
+    background: transparent;
+    color: @ACCENT_LINK@;
+    border: none;
+    padding: 4px 6px;
+    min-height: 18px;
+}
+
+QPushButton#linkButton:hover {
+    background-color: @SIDEBAR_HOVER@;
+}
+
+QPushButton#nav {
+    background-color: transparent;
+    color: @SIDEBAR_TEXT@;
+    border: 1px solid transparent;
+    border-left: 3px solid transparent;
+    border-radius: 9px;
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 550;
+    font-size: 14px;
+}
+
+QPushButton#nav[collapsed="true"] {
+    text-align: center;
+    padding: 10px 0;
+}
+
+QPushButton#nav:hover {
+    background-color: @SIDEBAR_HOVER@;
+    color: @HEADING@;
+}
+
+QPushButton#nav:checked {
+    background-color: @SIDEBAR_ACTIVE@;
+    color: @SELECTION_TEXT@;
+    border-left-color: @ACCENT@;
+    font-weight: 650;
+}
+
+QPushButton#nav:pressed {
+    background-color: @ACCENT_SOFT@;
+}
+
+QPushButton#sideToggle {
+    background-color: transparent;
+    color: @SIDEBAR_TEXT@;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+QPushButton#sideToggle:hover {
+    background-color: @SIDEBAR_HOVER@;
+    border-color: @BORDER@;
+}
+
+QPushButton#sidebarInfo {
+    background-color: @CARD@;
+    color: @TEXT@;
+    border: 1px solid @BORDER@;
+    border-radius: 10px;
+    text-align: left;
+    padding: 11px 14px;
+    min-height: 22px;
+    font-size: 12px;
+}
+
+QPushButton#sidebarInfo:hover {
+    background-color: @CARD_HOVER@;
+    border-color: @ACCENT_BORDER@;
+}
+
+QFrame#metricCard {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 16px;
+}
+
+QFrame#metricCard:hover {
+    background-color: @CARD_HOVER@;
+    border-color: @ACCENT_BORDER@;
+}
+
+QFrame#metricCard:focus {
+    border: 1px solid @ACCENT_BORDER@;
+}
+
+QLineEdit#quickCaptureInput {
+    background-color: @SURFACE@;
+    border-radius: 11px;
+    min-height: 19px;
+    padding: 6px 9px;
+}
+
+QPushButton#quickAddButton {
+    min-width: 76px;
+    min-height: 18px;
+    padding: 8px 14px;
+}
+
+QPushButton#danger {
+    background-color: @ERROR_BACKGROUND@;
+    color: @ERROR_TEXT@;
+    border-color: @ERROR_BORDER@;
+}
+
+QPushButton#danger:hover {
+    border-color: @ERROR_TEXT@;
+}
+
+QLabel#heroKicker {
+    color: @ACCENT_LINK@;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+QLabel#quickStatus[success="true"] {
+    color: @SUCCESS_TEXT@;
+}
+
+QLabel#quickStatus[error="true"] {
+    color: @ERROR_TEXT@;
+}
+
+QLabel#settingsStatus, QLabel#dataStatus {
+    color: @SUCCESS_TEXT@;
+    background: transparent;
+}
+
+QLabel#settingsStatus[error="true"], QLabel#dataStatus[error="true"] {
+    color: @ERROR_TEXT@;
+}
+
+QPushButton#dayChip {
+    background-color: @SURFACE@;
+    color: @MUTED@;
+    border: 1px solid @BORDER@;
+    border-radius: 10px;
+    padding: 4px 3px;
+    min-height: 32px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QPushButton#dayChip:hover {
+    border-color: @ACCENT_BORDER@;
+    background-color: @CARD_HOVER@;
+}
+
+QPushButton#dayChip[hasShift="true"] {
+    color: @TEXT@;
+    background-color: @ACCENT_SOFT@;
+    border-color: @ACCENT_BORDER@;
+}
+
+QPushButton#dayChip[today="true"] {
+    color: @SELECTION_TEXT@;
+    background-color: @ACCENT_SOFT@;
+    border-color: @ACCENT_BORDER@;
+    border-width: 2px;
+    font-weight: 700;
+}
+
+QLabel#focusTimer {
+    color: @HEADING@;
+    font-size: 64px;
+    font-weight: 700;
+    padding: 18px 0;
+}
+
+QLineEdit, QTextEdit, QComboBox, QDateEdit, QTimeEdit {
+    background-color: @SURFACE@;
+    color: @TEXT@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 9px;
+    padding: 8px 10px;
+    min-height: 23px;
+    selection-background-color: @ACCENT_SOFT@;
+    selection-color: @SELECTION_TEXT@;
+}
+
+QComboBox {
+    padding-right: 24px;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 22px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: @CARD@;
+    color: @TEXT@;
+    selection-background-color: @ACCENT_SOFT@;
+    selection-color: @SELECTION_TEXT@;
+    border: 1px solid @BORDER@;
+}
+
+QCheckBox {
+    spacing: 8px;
+    color: @TEXT@;
+}
+
+QCheckBox::indicator {
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    border: 1px solid @CONTROL_BORDER@;
+    background-color: @SURFACE@;
+}
+
+QCheckBox::indicator:checked {
+    background-color: @ACCENT@;
+    border-color: @ACCENT@;
+}
+
+QSlider::groove:horizontal {
+    height: 6px;
+    background: @BORDER@;
+    border-radius: 3px;
+}
+
+QSlider::handle:horizontal {
+    width: 14px;
+    margin: -5px 0;
+    background: @ACCENT@;
+    border: 2px solid @CARD@;
+    border-radius: 7px;
+}
+
+QSlider:disabled::handle:horizontal {
+    background: @DISABLED_TEXT@;
+}
+
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus, QDateEdit:focus, QTimeEdit:focus {
+    border: 1px solid @ACCENT_BORDER@;
+}
+
+QTableWidget {
+    background-color: @SURFACE@;
+    color: @TEXT@;
+    border: 1px solid @BORDER@;
+    border-radius: 9px;
+    gridline-color: @BORDER@;
+    selection-background-color: @ACCENT_SOFT@;
+    selection-color: @SELECTION_TEXT@;
+}
+
+QTableWidget::item {
+    padding: 5px;
+}
+
+QHeaderView::section {
+    background-color: @CARD@;
+    color: @MUTED@;
+    border: none;
+    border-bottom: 1px solid @BORDER@;
+    padding: 7px;
+    font-weight: 600;
+}
+
+QTabWidget::pane {
+    border: 1px solid @BORDER@;
+    border-radius: 10px;
+    background-color: @WINDOW@;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background-color: @CARD@;
+    color: @MUTED@;
+    border: 1px solid @BORDER@;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 8px 14px;
+    margin-right: 4px;
+}
+
+QTabBar::tab:selected {
+    background-color: @ACCENT_SOFT@;
+    color: @SELECTION_TEXT@;
+}
+
+QLabel#calendarMonthTitle {
+    color: @HEADING@;
+    font-size: 21px;
+    font-weight: 700;
+    padding-left: 8px;
+}
+
+QLabel#monthWeekday {
+    color: @MUTED@;
+    font-size: 11px;
+    font-weight: 650;
+    padding: 3px;
+}
+
+QFrame#monthGrid {
+    background: transparent;
+    border: none;
+}
+
+QFrame#monthDayCell {
+    background-color: @CARD@;
+    border: 1px solid @BORDER@;
+    border-radius: 8px;
+}
+
+QFrame#monthDayCell:hover {
+    border-color: @CONTROL_BORDER@;
+}
+
+QFrame#monthDayCell[selectedDay="true"] {
+    background-color: @ACCENT_SOFT@;
+    border: 2px solid @ACCENT_BORDER@;
+}
+
+QFrame#monthDayCell[todayCell="true"] {
+    border-color: @ACCENT@;
+}
+
+QFrame#monthDayCell[outsideMonth="true"] {
+    background-color: @SURFACE@;
+}
+
+QPushButton#monthDayNumber {
+    background: transparent;
+    color: @TEXT@;
+    border: none;
+    border-radius: 11px;
+    padding: 1px 5px;
+    min-height: 18px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+QPushButton#monthDayNumber:hover {
+    background-color: @SIDEBAR_HOVER@;
+}
+
+QPushButton#monthDayNumber[todayNumber="true"] {
+    background-color: @ACCENT@;
+    color: @ACCENT_TEXT@;
+    font-weight: 700;
+}
+
+QPushButton#monthNavigationButton {
+    background-color: @CARD@;
+    color: @HEADING@;
+    border: 1px solid @BORDER@;
+    border-radius: 10px;
+    padding: 3px;
+    min-height: 25px;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+QPushButton#monthNavigationButton:hover {
+    background-color: @ACCENT_SOFT@;
+    border-color: @ACCENT_BORDER@;
+}
+
+QPushButton#monthEventChip {
+    border: none;
+    border-radius: 4px;
+    text-align: left;
+    padding: 1px 4px;
+    min-height: 16px;
+    max-height: 19px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+QPushButton#monthEventChip[eventKind="local"] {
+    background-color: @ACCENT_SOFT@;
+    color: @ACCENT_LINK@;
+}
+
+QPushButton#monthEventChip[eventKind="imported"] {
+    background-color: @SURFACE@;
+    color: @MUTED@;
+}
+
+QPushButton#monthEventChip[eventKind="subscription"] {
+    background-color: @SUCCESS_BACKGROUND@;
+    color: @SUCCESS_TEXT@;
+}
+
+QPushButton#monthEventChip:hover {
+    border: 1px solid @ACCENT_BORDER@;
+}
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: @CARD@;
+}
+
+QCalendarWidget QToolButton {
+    background-color: @CARD@;
+    color: @TEXT@;
+    border: 1px solid @BORDER@;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QCalendarWidget QSpinBox {
+    background-color: @SURFACE@;
+    color: @TEXT@;
+    border: 1px solid @BORDER@;
+    border-radius: 5px;
+    padding: 3px;
+}
+
+QCalendarWidget QTableView {
+    background-color: @SURFACE@;
+    alternate-background-color: @CARD@;
+    color: @TEXT@;
+    gridline-color: @BORDER@;
+    selection-background-color: @ACCENT@;
+    selection-color: @ACCENT_TEXT@;
+}
+
+QLabel#imagePreview {
+    background-color: @SURFACE@;
+    color: @MUTED@;
+    border: 1px dashed @CONTROL_BORDER@;
+    border-radius: 10px;
+}
+
+QLabel#statusBanner {
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1px solid transparent;
+    font-size: 13px;
+}
+
+QLabel#statusBanner[error="true"] {
+    color: @ERROR_TEXT@;
+    background-color: @ERROR_BACKGROUND@;
+    border-color: @ERROR_BORDER@;
+}
+
+QLabel#statusBanner[error="false"] {
+    color: @SUCCESS_TEXT@;
+    background-color: @SUCCESS_BACKGROUND@;
+    border-color: @SUCCESS_BORDER@;
+}
+
+QTextEdit#conversation {
+    background-color: @SURFACE@;
+    border: 1px solid @CONTROL_BORDER@;
+    border-radius: 11px;
+    padding: 12px;
+}
+
+QListWidget#inset, QListWidget#previewList {
+    background-color: @SURFACE@;
+    border: 1px solid @BORDER@;
+    border-radius: 10px;
+    padding: 4px;
+    outline: none;
+}
+
+QListWidget#previewList {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+QListWidget#inset::item, QListWidget#previewList::item {
+    background: transparent;
+    color: @TEXT@;
+    padding: 9px;
+    border-radius: 7px;
+}
+
+QListWidget#previewList::item {
+    padding: 3px 6px;
+    font-size: 11px;
+}
+
+QListWidget#inset::item:hover, QListWidget#previewList::item:hover {
+    background-color: @SIDEBAR_HOVER@;
+}
+
+QListWidget#inset::item:selected, QListWidget#previewList::item:selected {
+    background-color: @ACCENT_SOFT@;
+    color: @SELECTION_TEXT@;
+}
+
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 4px 2px;
+}
+
+QScrollBar::handle:vertical {
+    background: @SCROLLBAR@;
+    min-height: 28px;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background: @ACCENT@;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical,
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+    background: transparent;
+    height: 0px;
+}
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px 4px;
+}
+
+QScrollBar::handle:horizontal {
+    background: @SCROLLBAR@;
+    min-width: 28px;
+    border-radius: 5px;
+}
+
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal,
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+    background: transparent;
+    width: 0px;
+}
+
+QSplitter::handle {
+    background: transparent;
+}
+
+QMessageBox, QFileDialog {
+    background-color: @CARD@;
+    color: @TEXT@;
+}
+
+QMessageBox QLabel {
+    color: @TEXT@;
+    background: transparent;
+}
